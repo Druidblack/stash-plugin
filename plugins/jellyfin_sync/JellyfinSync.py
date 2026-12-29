@@ -222,6 +222,7 @@ def _extract_jellyfin_item_id_from_url(url: str) -> Optional[str]:
 
 def _find_direct_jellyfin_id(entity: Dict[str, Any], what: str) -> Optional[str]:
     for url in _iter_entity_urls(entity):
+        _info(f"Jellyfin Direct: {url}")
         item_id = _extract_jellyfin_item_id_from_url(url)
         if item_id:
             _verbose(f"Found Jellyfin id in Stash {what} URL: {item_id}")
@@ -2305,6 +2306,9 @@ def _fallback_search_scene_item(
     stash_path = _stash_scene_primary_file_path(scene)
     scene_title = str(scene.get("title") or "").strip()
 
+    _info(f"Stash Path: {stash_path}")
+    _info(f"Scene Title: {scene_title}")
+
     configured_user_id = str(settings.get("jellyfinUserId") or "").strip()
     user_id = configured_user_id
     if not user_id:
@@ -2313,9 +2317,9 @@ def _fallback_search_scene_item(
             _verbose(f"Fallback search: auto-selected Jellyfin user {user_id}.")
 
     # Original defaults; intentionally hidden to keep the plugin settings simple.
-    search_limit = 25
-    item_limit = 1000
-    max_pages = 50
+    search_limit = 100
+    item_limit = 10000
+    max_pages = 100
 
     # 1) Exact path in a matching Jellyfin library.
     if stash_path:
